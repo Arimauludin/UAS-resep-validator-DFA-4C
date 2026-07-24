@@ -49,5 +49,5 @@ M = (Q, Σ, δ, q0, F)
 
 ### 1. Clone Repository
 ```bash
-git clone [https://github.com/username-kamu/UAS-resep-validator-dfa-4C.git](https://github.com/username-kamu/UAS-resep-validator-dfa-4C.git)
+git clone [https://github.com/Arimauludin/UAS-resep-validator-DFA-4C.git]
 cd UAS-resep-validator-dfa-4C
