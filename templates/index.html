@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFA Medical Recipe Validator & Extractor</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js CDN (3D Visuals) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- External Style CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="text-slate-100 font-sans min-h-screen flex items-center justify-center p-4">
+
+    <!-- Canvas 3D Background -->
+    <canvas id="canvas-3d"></canvas>
+
+    <!-- Main Card Container -->
+    <div class="max-w-4xl w-full glass-card rounded-2xl p-8 my-8 relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 tracking-wide">
+                DFA MEDICAL RECIPE VALIDATOR
+            </h1>
+            <p class="text-slate-400 text-sm mt-2">Penerapan Deterministic Finite Automata untuk Validasi Sintaks Resep Obat Digital</p>
+        </div>
+
+        <!-- Input Form -->
+        <div class="mb-8">
+            <label class="block text-slate-300 text-sm font-semibold mb-2" for="recipeInput">Input Kode Resep Digital</label>
+            <div class="flex gap-4">
+                <input type="text" id="recipeInput" placeholder="Contoh: POLI01-500MG-PCT" 
+                       onkeypress="handleKeyPress(event)"
+                       class="w-full bg-slate-800/80 border border-slate-600 focus:border-cyan-400 rounded-xl px-4 py-3 text-cyan-300 focus:outline-none tracking-widest text-lg font-mono uppercase transition">
+                <button onclick="processDFA()" class="glow-btn bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-bold px-6 py-3 rounded-xl transition flex items-center gap-2">
+                    <i class="fa-solid fa-gear"></i> Process
+                </button>
+            </div>
+            <p class="text-xs text-slate-400 mt-2">*Format Standar: [DEPT]-[DOSIS][SATUAN]-[KODE_OBAT] (Contoh: FAR01-10TAB-AMX)</p>
+        </div>
+
+        <!-- Result Box -->
+        <div id="resultBox" class="hidden space-y-6">
+            <!-- Status Banner -->
+            <div id="statusBanner" class="p-4 rounded-xl flex items-center gap-3 font-semibold text-lg"></div>
+
+            <!-- Extracted Components Table -->
+            <div id="extractedData" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700 text-center">
+                    <span class="text-xs text-slate-400 block">Departemen</span>
+                    <span id="resDept" class="text-xl font-bold text-cyan-400 font-mono">-</span>
+                </div>
+                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700 text-center">
+                    <span class="text-xs text-slate-400 block">Dosis</span>
+                    <span id="resDose" class="text-xl font-bold text-cyan-400 font-mono">-</span>
+                </div>
+                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700 text-center">
+                    <span class="text-xs text-slate-400 block">Satuan</span>
+                    <span id="resUnit" class="text-xl font-bold text-cyan-400 font-mono">-</span>
+                </div>
+                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700 text-center">
+                    <span class="text-xs text-slate-400 block">Kode Obat</span>
+                    <span id="resDrug" class="text-xl font-bold text-cyan-400 font-mono">-</span>
+                </div>
+            </div>
+
+            <!-- DFA State Trace Output -->
+            <div>
+                <h3 class="text-md font-bold text-slate-300 mb-3"><i class="fa-solid fa-diagram-project"></i> Trace Transisi State DFA</h3>
+                <div id="stateTrace" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Listener Tambahan untuk Shortcut Enter Key -->
+    <script>
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                processDFA();
+            }
+        }
+    </script>
+
+    <!-- External JavaScript Logic -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
